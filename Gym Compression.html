@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="media/download.jpg">
+
+    <title>Youssef Wael Gym</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f8f9fa; 
+            color: #333; 
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo img {
+            height: 30px;
+            width: 50px;
+            
+            border-radius: 50%;
+            border: 3px solid black;
+        }
+        .logo-text {
+            font-size:45px;
+            font-weight: bold;
+            font-family: serif;
+            color: rgb(1, 0, 0);
+        }
+        
+        .cart-btn {
+            background: black;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Hero */
+      .hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("media/انا/تفائل.jpeg"); /* صورة الراجل */
+    background-size: cover;
+    background-position: top;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 80px;
+}
+      
+        
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; }
+        .cta-btn {
+            background: rgb(198, 35, 35);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        /* Products */
+        .products {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: black;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-img {
+            height: 250px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: black;
+        }
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: black;
+            margin-bottom: 1rem;
+        }
+        .add-to-cart {
+            width: 100%;
+            background: black;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+        }
+        .social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 0 10px;
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: red;
+    color: white;
+}
+.about {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+.schedule-btn {
+       display: inline-block;
+    margin:0 15px;
+    padding: 12px 25px;
+    background: white;
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.schedule-btn:hover {
+    background: red;
+}
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">
+               <button class="cart-btn" onclick="scrollToAbout()">About Me</button>
+                <img src="media/download.jpg" alt="Youssef wael ">
+         <div class="logo-text">Youssef Wael</div>
+            </div>
+
+            <button class="cart-btn">🛒 السلة (0)</button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div>
+            <h1>Gym Compression Wear & Shorts
+</h1>
+             
+            <p>from youssef wael</p>
+            <a href="media/جدول.pdf" target="_blank" class="schedule-btn">
+    Go to the practice schedule
+</a>
+          <button class="cta-btn" onclick="scrollToProducts()">تسوق الآن</button>
+               <div class="social-links">
+        <a href="https://wa.me/201274550027" target="_blank">Whatsapp</a>
+        <a href="https://www.facebook.com/youssef.wael.177062?locale=ar_AR" target="_blank">facebook</a>
+    </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products">
+        <h2 class="section-title">المنتجات المتوفرة</h2>
+        <div class="products-grid">
+            
+            <!-- منتج 1: كومبريشن شيرت -->
+            <div class="product-card">
+                
+                <div class="product-img">
+                    <img src="media/اسود.webp" alt="كومبريشن شيرت">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كومبريشن شيرت أسود</h3>
+                    <div class="product-price">299 جنيه</div>
+                    <button class="add-to-cart">أضف للسلة</button>
+                </div>
+            </div>
+
+            <!-- منتج 2: كومبريشن شيرت أبيض -->
+            <div class="product-card">
+               
+                <div class="product-img">
+                    <img src="media/ابيض.webp" alt="كومبريشن أبيض">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كومبريشن شيرت أبيض</h3>
+                    <div class="product-price">329 جنيه</div>
+                    <button class="add-to-cart">أضف للسلة</button>
+                </div>
+            </div>
+
+            <!-- greenمنتج 3: ز -->
+            <div class="product-card">
+                
+                <div class="product-img">
+                    <img src="media/download.jfif" alt="كومبريشن ليجنجز">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كومبريشن أخضر</h3>
+                    <div class="product-price">399 جنيه</div>
+                    <button class="add-to-cart">أضف للسلة</button>
+                </div>
+            </div>
+
+            <!-- منتج 4: شورت أسود -->
+            <div class="product-card">
+               
+                <div class="product-img">
+                    <img src="media/شورت .jfif" alt="شورت جيم">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">شورت جيم أسود</h3>
+                    <div class="product-price">249 جنيه</div>
+                    <button class="add-to-cart">أضف للسلة</button>
+                </div>
+            </div>
+
+            <!-- منتج 5: شورت رمادي -->
+            <div class="product-card">
+              
+                <div class="product-img">
+                    <img src="media/شورت.jfif" alt="شورت رمادي">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">شورت جيم رمادي</h3>
+                    <div class="product-price">229 جنيه</div>
+                    <button class="add-to-cart">أضف للسلة</button>
+                </div>
+            </div>
+
+      
+            </div>
+
+        </div>
+        <section class="about">
+    <h2 class="section-title">About Me</h2>
+    
+    <div class="gallery">
+        <img src="media/انا/يوسف.png">
+        <img src="media/انا/جيم.jpeg">
+        <img src="media/انا/تفائل.jpeg">
+    </div>
+</section>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Youssef Wael Gym - شحن لكل مصر</p>
+    </footer>
+
+<script>
+    let cartCount = 0;
+    const cartBtn = document.querySelector('.cart-btn');
+
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+            cartCount++;
+            cartBtn.textContent = `🛒 السلة (${cartCount})`;
+            btn.textContent = '✅ تمت الإضافة';
+            btn.style.background = 'green';
+
+            setTimeout(() => {
+                btn.textContent = 'أضف للسلة';
+                btn.style.background = 'black';
+            }, 1500);
+        });
+    });
+
+    function scrollToProducts() {
+        document.querySelector('.products').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+
+    function scrollToAbout() {
+        document.querySelector('.about').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+</script>
+</body>
+</html>
